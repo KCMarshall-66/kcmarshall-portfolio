@@ -79,6 +79,15 @@
         ],
         "createdAt": "2026-09-15T18:00:00.000Z",
         "reason": "Hero uses light text on dark background; tessera-case-study inline dark card uses Tessera brand colors (#131929 nav surface with #F3F6FC text) — intentional design system, passes AA"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-29T17:26:52.041Z",
+        "reason": "site-wide label color #3F5E74 on #FFFFFF yields ~6.8:1 contrast; false positive"
       }
     ]
   }
