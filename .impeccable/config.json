@@ -88,6 +88,21 @@
         ],
         "createdAt": "2026-11-29T17:26:52.041Z",
         "reason": "site-wide label color #3F5E74 on #FFFFFF yields ~6.8:1 contrast; false positive"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-29T17:27:27.725Z",
+        "reason": "intentional three-font system: Archivo (headings) + JetBrains Mono (code) + Inter (body); pre-existing design decision"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-29T17:27:27.750Z",
+        "reason": "decorative tools ticker; purely atmospheric, no content is hidden that the user needs to read; pre-existing design decision"
       }
     ]
   }
