@@ -24,6 +24,17 @@
   .meta-row { background: rgba(0,0,0,0.6); border-top-color: rgba(255,255,255,0.15); }
   .meta-cell + .meta-cell { border-left-color: rgba(255,255,255,0.15); }
   .outcome-card::before { display: none; }
+  /* Artwork */
+  .full-img-card.tall img { max-height: none; }
+  .full-img-card.crop-top img { height: 520px; max-height: none; object-fit: cover; object-position: top center; }
+  .fig-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 28px 0; }
+  .fig-pair .full-img-card { margin: 0; display: flex; flex-direction: column; }
+  .fig-pair .full-img-card img { height: 380px; max-height: none; object-fit: cover; object-position: top center; }
+  .fig-pair .full-img-caption { flex: 1; }
+  @media (max-width: 768px) {
+    .fig-pair { grid-template-columns: 1fr; }
+    .full-img-card.crop-top img { height: 380px; }
+  }
 </style>
 <link rel="stylesheet" href="/assets/theme.css?v=1" />
 </head>
@@ -76,6 +87,18 @@
       <li><strong>The documents didn't work.</strong> The technology PDFs had vague titles and no links, and they didn't follow the format scouts need to catalog an invention and pitch it to an investor.</li>
       <li><strong>The site mirrored the org chart.</strong> Seven top-level nav items, most with deep dropdowns. Important pages were three or four levels down. A scout and a professor submitting a disclosure got exactly the same site.</li>
     </ul>
+    <div class="fig-pair">
+      <div class="full-img-card lb-trigger" style="position:relative;">
+      <img src="/assets/images/purdue-otc/old-homepage.webp" alt="The original Purdue OTC homepage" loading="lazy" />
+      <span class="lb-icon"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="14" y2="14"/><line x1="8.5" y1="6.5" x2="4.5" y2="6.5"/><line x1="6.5" y1="4.5" x2="6.5" y2="8.5"/></svg></span>
+      <div class="full-img-caption"><b>Before.</b> The original homepage: four icon links and an About block.</div>
+    </div>
+      <div class="full-img-card lb-trigger" style="position:relative;">
+      <img src="/assets/images/purdue-otc/current-sitemap.webp" alt="Sitemap of the original Purdue OTC site" loading="lazy" />
+      <span class="lb-icon"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="14" y2="14"/><line x1="8.5" y1="6.5" x2="4.5" y2="6.5"/><line x1="6.5" y1="4.5" x2="6.5" y2="8.5"/></svg></span>
+      <div class="full-img-caption"><b>The existing sitemap.</b> Seven top-level items, with key pages three or four levels down.</div>
+    </div>
+    </div>
     <p class="section-body">So the project grew from a homepage update into rethinking how Purdue packages its inventions and gets them in front of the right people.</p>
   </div>
 
@@ -83,12 +106,37 @@
     <h2 class="section-h2">Who we talked to</h2>
     <p class="section-body">The site has three outside audiences. Purdue researchers want to disclose and commercialize their work. Technology scouts find inventions to recommend to the companies they represent. Investors and licensees want to fund or license Purdue technology. Behind all of them is the OTC and PRF staff who keep the site running.</p>
     <p class="section-body">I ran whiteboard sessions with stakeholders on goals, how success is measured, and who actually visits the site. I walked through the site and the internal workflows from both the inventor's side and the licensee's. Then I interviewed people in each group about how they find university technology today, step by step, and what words they use for it. Matching their vocabulary turned out to matter a lot.</p>
+    <div class="full-img-card lb-trigger" style="position:relative;">
+      <img src="/assets/images/purdue-otc/stakeholder-board.webp" alt="Stakeholder whiteboard covering purpose, success measures, site visitors and a parking lot" loading="lazy" />
+      <span class="lb-icon"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="14" y2="14"/><line x1="8.5" y1="6.5" x2="4.5" y2="6.5"/><line x1="6.5" y1="4.5" x2="6.5" y2="8.5"/></svg></span>
+      <div class="full-img-caption">Stakeholder session board: purpose and objectives, measuring success, who visits the site, and a parking lot.</div>
+    </div>
+    <div class="full-img-card lb-trigger" style="position:relative;">
+      <img src="/assets/images/purdue-otc/process-walkthrough.webp" alt="Walkthrough of the current inventor and licensee paths through the site" loading="lazy" />
+      <span class="lb-icon"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="14" y2="14"/><line x1="8.5" y1="6.5" x2="4.5" y2="6.5"/><line x1="6.5" y1="4.5" x2="6.5" y2="8.5"/></svg></span>
+      <div class="full-img-caption">Walking the current site from both sides: a licensee looking for technology, and an inventor trying to disclose.</div>
+    </div>
   </div>
 
   <div class="cs-section">
     <h2 class="section-h2">Making sense of it</h2>
     <p class="section-body">The scout became the primary outside user, and I built an empathy map around them. It covered what they see when comparing different universities' sites, what they think inside an innovation database, and what they do when they can't find something fast.</p>
     <p class="section-body">A two-track journey map followed inventors and licensees from first awareness through follow-up. Both groups got frustrated at the same stage, browsing, because there was no guidance and not enough depth. The service blueprint showed everything behind the site: WordPress, HubSpot, and Absorb LMS on the front end, and Google Drive and Salesforce behind the staff. I also wrote two inventor personas, one for a first-time discloser and one for a researcher already managing active IP.</p>
+    <div class="full-img-card lb-trigger tall" style="position:relative;">
+      <img src="/assets/images/purdue-otc/empathy-map.webp" alt="Empathy map for a technology scout" loading="lazy" />
+      <span class="lb-icon"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="14" y2="14"/><line x1="8.5" y1="6.5" x2="4.5" y2="6.5"/><line x1="6.5" y1="4.5" x2="6.5" y2="8.5"/></svg></span>
+      <div class="full-img-caption">Empathy map for the technology scout. Her overall goal: “Organize the tech by area so she can click down into each section.”</div>
+    </div>
+    <div class="full-img-card lb-trigger" style="position:relative;">
+      <img src="/assets/images/purdue-otc/journey-map.webp" alt="Inventor and licensee journey map" loading="lazy" />
+      <span class="lb-icon"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="14" y2="14"/><line x1="8.5" y1="6.5" x2="4.5" y2="6.5"/><line x1="6.5" y1="4.5" x2="6.5" y2="8.5"/></svg></span>
+      <div class="full-img-caption">Two-track journey map for inventors and licensees, from campaign through landing page to follow-up.</div>
+    </div>
+    <div class="full-img-card lb-trigger" style="position:relative;">
+      <img src="/assets/images/purdue-otc/service-blueprint.webp" alt="Service blueprint of the systems behind the site" loading="lazy" />
+      <span class="lb-icon"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="14" y2="14"/><line x1="8.5" y1="6.5" x2="4.5" y2="6.5"/><line x1="6.5" y1="4.5" x2="6.5" y2="8.5"/></svg></span>
+      <div class="full-img-caption">Service blueprint: the content editor’s journey across WordPress, HubSpot, Absorb LMS, Google Drive and Salesforce.</div>
+    </div>
   </div>
 
   <div class="cs-section">
@@ -96,12 +144,42 @@
     <p class="section-body">The biggest structural change was splitting the homepage by role. Investors and scouts get trending technologies, category snapshots, and the path to licensing. Inventors get a clear route to disclosure forms, inventor resources, and the Purdue Inventor Hub. Nobody has to wade through the other group's content.</p>
     <p class="section-body">For scouts, I added a category grid with live counts, like Electrical Engineering (243) and Mechanical Engineering (207), so they get a sense of the portfolio the moment they arrive. Quick search got category, subcategory, and date filters that match how scouts actually search. I also added newsletter signup by category, so a scout only gets alerts for the fields they cover.</p>
     <p class="section-body">The listing page switched to industry-standard categories. It added filters for people, keywords, and categories, showed the lead inventor, and let scouts bookmark technologies to build a shortlist for their investors. A licensing module and a short credentials block sit right under the browse section: #6 in the world for patents, 400+ technologies available, used in 100+ countries.</p>
+    <div class="fig-pair">
+      <div class="full-img-card lb-trigger" style="position:relative;">
+      <img src="/assets/images/purdue-otc/wireframes.webp" alt="Two homepage wireframe directions" loading="lazy" />
+      <span class="lb-icon"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="14" y2="14"/><line x1="8.5" y1="6.5" x2="4.5" y2="6.5"/><line x1="6.5" y1="4.5" x2="6.5" y2="8.5"/></svg></span>
+      <div class="full-img-caption">Two homepage wireframe directions: split by audience, and a guided “I am an inventor, looking for…” journey.</div>
+    </div>
+      <div class="full-img-card lb-trigger" style="position:relative;">
+      <img src="/assets/images/purdue-otc/listing-wireframe.webp" alt="Technology listing wireframe with categories, lead inventor and bookmarks" loading="lazy" />
+      <span class="lb-icon"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="14" y2="14"/><line x1="8.5" y1="6.5" x2="4.5" y2="6.5"/><line x1="6.5" y1="4.5" x2="6.5" y2="8.5"/></svg></span>
+      <div class="full-img-caption">Listing wireframe: industry categories, lead inventor, and bookmarking for a scout’s shortlist.</div>
+    </div>
+    </div>
+
     <p class="section-body">Visually, we kept it dark and confident, using Purdue gold only for actions and key numbers. Scouts are comparing Purdue to every other tech transfer office, so it needed to look like it belonged with the best of them.</p>
+    <div class="full-img-card lb-trigger tall" style="position:relative;">
+      <img src="/assets/images/purdue-otc/visual-concepts.webp" alt="Six visual design concepts for the homepage" loading="lazy" />
+      <span class="lb-icon"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="14" y2="14"/><line x1="8.5" y1="6.5" x2="4.5" y2="6.5"/><line x1="6.5" y1="4.5" x2="6.5" y2="8.5"/></svg></span>
+      <div class="full-img-caption">Visual directions we explored, from light and photographic to dark and product-focused.</div>
+    </div>
+    <div class="full-img-card lb-trigger crop-top" style="position:relative;">
+      <img src="/assets/images/purdue-otc/new-homepage.webp" alt="Redesigned homepage with category counts, inventor hub and licensing module" loading="lazy" />
+      <span class="lb-icon"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="14" y2="14"/><line x1="8.5" y1="6.5" x2="4.5" y2="6.5"/><line x1="6.5" y1="4.5" x2="6.5" y2="8.5"/></svg></span>
+      <div class="full-img-caption">The redesigned homepage: categories with counts, the Purdue Inventor Hub, licensing, and the credentials block.</div>
+    </div>
+
   </div>
 
   <div class="cs-section">
     <h2 class="section-h2">Testing it</h2>
     <p class="section-body">The Axure prototype covered the homepage, browsing, the inventor disclosure path, and the licensing path. In testing, scouts didn't run into the navigation confusion they'd described in interviews. They found technologies faster with the new categories, and they told us the trending module was the kind of quick scan that would bring them back regularly.</p>
+    <div class="full-img-card lb-trigger tall" style="position:relative;">
+      <img src="/assets/images/purdue-otc/prototype.webp" alt="Dark homepage prototype with recent innovations, signup and disclosure call to action" loading="lazy" />
+      <span class="lb-icon"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="14" y2="14"/><line x1="8.5" y1="6.5" x2="4.5" y2="6.5"/><line x1="6.5" y1="4.5" x2="6.5" y2="8.5"/></svg></span>
+      <div class="full-img-caption">The final prototype direction: recent innovations by category with TRL, a stepped newsletter signup, and a direct path to disclosure forms.</div>
+    </div>
+
 
     <a class="proto-link" href="https://lfrsd8.axshare.com/#id=7chfgk&p=page_1&c=1" target="_blank" rel="noopener noreferrer">
       <span>
