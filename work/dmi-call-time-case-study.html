@@ -24,8 +24,16 @@
   .meta-row { background: rgba(0,0,0,0.6); border-top-color: rgba(255,255,255,0.15); }
   .meta-cell + .meta-cell { border-left-color: rgba(255,255,255,0.15); }
   .outcome-card::before { display: none; }
+  /* Wide research documents: scroll sideways at a readable size */
+  .wide-doc { margin: 24px 0 28px; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--paper-0); box-shadow: var(--shadow-sm); }
+  .wide-doc__scroll { overflow-x: auto; overflow-y: hidden; background: #fff; overscroll-behavior-x: contain; }
+  .wide-doc__scroll img { display: block; width: auto; max-width: none; }
+  .wide-doc__scroll:focus-visible { outline: 2px solid var(--clay-1); outline-offset: -2px; }
+  .wide-doc figcaption { display: flex; justify-content: space-between; gap: 16px; }
+  .wide-doc__hint { font-family: var(--font-mono); white-space: nowrap; color: var(--ink-3); }
+  @media (max-width: 768px) { .wide-doc__scroll img { height: 420px !important; } }
 </style>
-<link rel="stylesheet" href="/assets/theme.css?v=1" />
+<link rel="stylesheet" href="/assets/theme.css?v=2" />
 </head>
 <body>
 
@@ -84,6 +92,11 @@
         <div class="artifact-caption">Building personas with stakeholders and SMEs.</div>
       </div>
     </div>
+    <div class="full-img-card lb-trigger" style="position:relative;">
+      <img src="/assets/images/dmi/journey-map-rough-csr.webp" alt="Sticky-note draft of the CSR journey map" loading="lazy" />
+      <span class="lb-icon"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="14" y2="14"/><line x1="8.5" y1="6.5" x2="4.5" y2="6.5"/><line x1="6.5" y1="4.5" x2="6.5" y2="8.5"/></svg></span>
+      <div class="full-img-caption">First pass at the CSR journey, built from sticky notes during the workshops.</div>
+    </div>
   </div>
 
   <div class="cs-section">
@@ -106,34 +119,45 @@
         <div class="artifact-caption">CSR persona</div>
       </div>
     </div>
+    <div class="full-img-card lb-trigger" style="position:relative;">
+      <img src="/assets/images/dmi/persona-scr-sketch.webp" alt="Early wireframe of the SCR persona layout" loading="lazy" />
+      <span class="lb-icon"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="14" y2="14"/><line x1="8.5" y1="6.5" x2="4.5" y2="6.5"/><line x1="6.5" y1="4.5" x2="6.5" y2="8.5"/></svg></span>
+      <div class="full-img-caption">An early layout for the SCR persona, before the visual pass.</div>
+    </div>
   </div>
 
   <div class="cs-section">
     <h2 class="section-h2">The blueprints are where it clicked</h2>
     <p class="section-body">Journey maps showed how a call felt from the rep's side and where frustration piled up. The service blueprints went further. Once I'd mapped the front-stage and back-stage process for each insurance line, the inconsistencies were impossible to miss. Each blueprint also showed exactly where reps had invented their own fixes to cover the gaps.</p>
 
-    <div class="artifact-grid cols-1" style="grid-template-columns:1fr;">
-      <div class="artifact-card">
-        <div class="artifact-img lb-trigger" style="height:320px;">
-          <img src="/assets/images/ServiceBlueprint-CSR-scaled-1.png" alt="CSR service blueprint" />
-          <span class="lb-icon"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="14" y2="14"/><line x1="8.5" y1="6.5" x2="4.5" y2="6.5"/><line x1="6.5" y1="4.5" x2="6.5" y2="8.5"/></svg></span>
-        </div>
-        <div class="artifact-caption">The CSR blueprint across all three insurance lines, with workarounds and gaps marked.</div>
+    <figure class="wide-doc">
+      <div class="wide-doc__scroll" tabindex="0" role="region" aria-label="SCR journey map, scrolls sideways">
+        <img src="/assets/images/dmi/journey-map-scr.webp" alt="SCR journey map" loading="lazy" style="height:620px" />
       </div>
-    </div>
-
+      <figcaption class="full-img-caption"><span>SCR journey map: a member with several tasks in one visit, and how each one felt.</span><span class="wide-doc__hint">Scroll to read →</span></figcaption>
+    </figure>
+    <figure class="wide-doc">
+      <div class="wide-doc__scroll" tabindex="0" role="region" aria-label="CSR journey map, scrolls sideways">
+        <img src="/assets/images/dmi/journey-map-csr.webp" alt="CSR journey map" loading="lazy" style="height:620px" />
+      </div>
+      <figcaption class="full-img-caption"><span>CSR journey map: the operations side of resolving the same cases.</span><span class="wide-doc__hint">Scroll to read →</span></figcaption>
+    </figure>
+    <figure class="wide-doc">
+      <div class="wide-doc__scroll" tabindex="0" role="region" aria-label="SCR service blueprint, scrolls sideways">
+        <img src="/assets/images/dmi/service-blueprint-scr.webp" alt="SCR service blueprint" loading="lazy" style="height:520px" />
+      </div>
+      <figcaption class="full-img-caption"><span>SCR service blueprint: member and rep journeys over the front-stage systems, backstage actions and support processes.</span><span class="wide-doc__hint">Scroll to read →</span></figcaption>
+    </figure>
+    <figure class="wide-doc">
+      <div class="wide-doc__scroll" tabindex="0" role="region" aria-label="CSR service blueprint, scrolls sideways">
+        <img src="/assets/images/dmi/service-blueprint-csr.webp" alt="CSR service blueprint" loading="lazy" style="height:520px" />
+      </div>
+      <figcaption class="full-img-caption"><span>CSR service blueprint, with the workarounds and gaps marked.</span><span class="wide-doc__hint">Scroll to read →</span></figcaption>
+    </figure>
     <div class="artifact-grid cols-2">
       <div class="artifact-card">
         <div class="artifact-img lb-trigger" style="height:220px;">
-          <img src="/assets/images/JourneyMap-Thimbnail-560.png" alt="Customer journey map" />
-          <span class="lb-icon"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="14" y2="14"/><line x1="8.5" y1="6.5" x2="4.5" y2="6.5"/><line x1="6.5" y1="4.5" x2="6.5" y2="8.5"/></svg></span>
-        </div>
-        <div class="artifact-caption">Journey map</div>
-      </div>
-      <div class="artifact-card">
-        <div class="artifact-img lb-trigger" style="height:220px;">
           <img src="/assets/images/Service-Blueprint-template.png" alt="Service blueprint template" />
-          <span class="lb-icon"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="14" y2="14"/><line x1="8.5" y1="6.5" x2="4.5" y2="6.5"/><line x1="6.5" y1="4.5" x2="6.5" y2="8.5"/></svg></span>
         </div>
         <div class="artifact-caption">The blueprint template we started from</div>
       </div>
