@@ -103,6 +103,33 @@
         ],
         "createdAt": "2026-11-29T17:27:27.750Z",
         "reason": "decorative tools ticker; purely atmospheric, no content is hidden that the user needs to read; pre-existing design decision"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "work/ai-ropa-case-study.html"
+        ],
+        "createdAt": "2026-12-14T17:13:11.280Z",
+        "reason": "Claude: empty src is the shared lightbox <img id=lb-img>, filled by JS on click; same pattern on every case study"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "work/ai-ropa-case-study.html"
+        ],
+        "createdAt": "2026-12-14T17:13:11.308Z",
+        "reason": "Claude: 11px is JetBrains Mono labels/chips/tags only, matching the site's meta-key/badge scale in case-study.css; body copy is 13.5-19px"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "work/ai-ropa-case-study.html"
+        ],
+        "createdAt": "2026-12-14T17:14:19.814Z",
+        "reason": "Claude: type scale comes from the shared theme.css used by every case study (60px h1, 32px h2, 16px body); not page-specific"
       }
     ]
   }

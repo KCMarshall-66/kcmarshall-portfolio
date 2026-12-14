@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI-Assisted RoPA — KC Marshall</title>
+<meta name="description" content="How a failed AI agent became a human-in-the-loop RoPA authoring experience: research, prototypes, a reusable AI skill, and validation." />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Designing the trust layer for AI-assisted RoPA authoring" />
+<meta property="og:description" content="How a failed AI agent became a human-in-the-loop authoring experience for privacy teams: research, interactive prototypes, a reusable AI skill, and validation." />
+<meta property="og:url" content="https://kcmarshall.com/work/ai-ropa-case-study" />
+<meta property="og:image" content="https://kcmarshall.com/assets/images/ai-ropa/thumbnail.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/case-study.css?v=6" />
+<link rel="stylesheet" href="/assets/theme.css?v=1" />
+<style>
+/* ── Page-specific components (AI-assisted RoPA) ── */
+.meta-row.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.cs-wide { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.cs-body .cs-wide { padding: 0; }
+.cs-body.has-wide { max-width: none; padding-left: 0; padding-right: 0; }
+.cs-body.has-wide > .cs-section { max-width: 800px; margin-left: auto; margin-right: auto; padding: 0 24px; }
+.cs-body.has-wide > .cs-section.wide { max-width: 1120px; }
+.cs-section .section-eyebrow + .section-h2 { margin-top: 0; }
+.lede { font-size: 19px; line-height: 1.65; color: var(--ink-2); margin-bottom: 28px; }
+
+/* Hero collage */
+.collage { position: relative; width: 100%; aspect-ratio: 16 / 8.6; margin: 8px 0 18px; }
+.collage .c { position: absolute; margin: 0; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--paper-0); box-shadow: var(--shadow-lg); }
+.collage .c img { width: 100%; height: auto; display: block; }
+.collage .c1 { left: 0; top: 9%; width: 44%; transform: rotate(-2deg); z-index: 1; }
+.collage .c2 { left: 24%; top: 0; width: 48%; transform: rotate(1.2deg); z-index: 2; }
+.collage .c3 { right: 0; bottom: 0; width: 66%; z-index: 3; box-shadow: 0 30px 60px -20px rgba(31,28,25,.45); }
+.collage .lab { position: absolute; left: 12px; top: 12px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; background: rgba(31,28,25,.88); color: var(--paper-1); padding: 5px 10px; border-radius: var(--radius-pill); }
+.collage .lab.now { background: var(--clay-1); color: #fff; }
+.fig-caption { font-size: 13px; color: var(--ink-3); line-height: 1.6; max-width: 760px; }
+.fig-caption b { color: var(--ink-1); font-weight: 600; }
+
+/* Cards (before / after, risk → control) */
+.rp-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0; }
+.rp-card { background: var(--paper-0); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px; box-shadow: var(--shadow-xs); }
+.rp-card .k { font-family: var(--font-mono); font-size: 12px; color: var(--clay-1); margin-bottom: 10px; display: block; }
+.rp-card h3 { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--ink-1); margin-bottom: 6px; line-height: 1.3; }
+.rp-card p { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
+
+/* Pull quote */
+.pull { font-family: var(--font-display); font-size: clamp(20px, 2.4vw, 26px); font-weight: 700; line-height: 1.3; color: var(--ink-1); border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); padding: 24px 0; margin: 36px 0; }
+
+/* Timeline */
+.tl { list-style: none; position: relative; margin: 28px 0; padding-left: 30px; }
+.tl::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--dusty), var(--line-1)); }
+.tl li { position: relative; padding-bottom: 28px; }
+.tl li:last-child { padding-bottom: 0; }
+.tl li::before { content: ''; position: absolute; left: -30px; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--paper-1); border: 3px solid var(--dusty); }
+.tl time { font-family: var(--font-mono); font-size: 12px; color: var(--clay-1); }
+.tl strong { display: block; font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--ink-1); margin: 4px 0 6px; line-height: 1.3; }
+.tl span { font-size: 15px; color: var(--ink-2); line-height: 1.7; }
+
+/* Evolution tracks */
+.track { margin-top: 48px; }
+.track h3 { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--ink-1); margin-bottom: 4px; }
+.track .sub { font-size: 14px; color: var(--ink-3); }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
+.step { margin: 0; }
+.step .shot { position: relative; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--paper-0); box-shadow: var(--shadow-sm); }
+.step .shot img { width: 100%; height: auto; display: block; }
+.step figcaption { font-size: 13px; color: var(--ink-3); line-height: 1.55; margin-top: 10px; }
+.step figcaption b { color: var(--ink-1); font-weight: 600; }
+.tag { display: inline-block; font-family: var(--font-mono); font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: var(--radius-pill); margin-bottom: 10px; border: 1px solid transparent; }
+.tag.cut  { background: #F4E4DE; color: #8A3B22; border-color: #E6C6BA; }
+.tag.iter { background: var(--paper-2); color: var(--ink-2); border-color: var(--line-2); }
+.tag.now  { background: var(--ink-1); color: var(--paper-1); }
+
+/* Trust pattern (dark band) */
+.pattern { background: #26221E; color: var(--paper-1); border-radius: var(--radius-lg); padding: 40px; margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.pattern h3 { font-family: var(--font-display); font-stretch: 125%; text-transform: uppercase; font-size: 20px; font-weight: 800; color: var(--paper-1); margin-bottom: 18px; }
+.pattern p { font-size: 14.5px; color: #D9D1C6; line-height: 1.7; margin-bottom: 14px; }
+.pattern p b { color: #fff; }
+.rc { background: var(--paper-0); color: var(--ink-1); border-radius: var(--radius-sm); padding: 14px 16px; margin-bottom: 10px; }
+.rc .hd { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+.rc .hd b { font-size: 14px; }
+.rc .v { font-size: 13.5px; color: var(--ink-2); margin-bottom: 10px; line-height: 1.5; }
+.rc .v:last-child { margin-bottom: 0; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: var(--radius-pill); white-space: nowrap; }
+.chip::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.c-high  { background: #E3EEE4; color: #2E6B3A; }
+.c-med   { background: #F6EBD3; color: #7A5410; }
+.c-acc   { background: var(--clay-soft); color: var(--clay-1); }
+.c-edit  { background: #ECE6F3; color: #5B3F86; }
+.c-rej   { background: #F4E4DE; color: #8A3B22; }
+.c-unres { background: var(--paper-2); color: var(--ink-3); }
+.btns { display: flex; gap: 6px; }
+.btns span { font-size: 12px; font-weight: 600; border: 1px solid var(--line-1); padding: 4px 11px; border-radius: 8px; background: var(--paper-1); }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.legend .note { font-size: 12px; color: #B8AEA2; }
+
+/* Skill flow */
+.flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 28px 0; counter-reset: s; }
+.flow div { background: var(--paper-0); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; counter-increment: s; box-shadow: var(--shadow-xs); }
+.flow div::before { content: counter(s, decimal-leading-zero); display: block; font-family: var(--font-mono); font-size: 12px; color: var(--clay-1); margin-bottom: 8px; }
+.flow b { display: block; font-family: var(--font-display); font-size: 15px; color: var(--ink-1); margin-bottom: 4px; }
+
+/* Research table */
+.rq-table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 24px 0; font-size: 14px; background: var(--paper-0); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+.rq-table th, .rq-table td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.55; }
+.rq-table th { background: var(--paper-2); font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--ink-3); }
+.rq-table td { color: var(--ink-2); }
+.rq-table td:first-child { color: var(--ink-1); font-weight: 600; width: 44%; }
+.rq-table tr:last-child td { border-bottom: 0; }
+.status { display: inline-block; font-family: var(--font-mono); font-size: 12px; background: #F6EBD3; color: #7A5410; border: 1px solid #E8D3A6; padding: 4px 12px; border-radius: var(--radius-pill); margin-bottom: 18px; }
+.note-sm { font-size: 13px; color: var(--ink-3); line-height: 1.6; }
+
+/* Prototype links */
+.proto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0 8px; }
+.proto-grid .proto-link { margin: 0; }
+
+@media (max-width: 980px) {
+  .steps { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .meta-row.cols-4 { grid-template-columns: 1fr 1fr; }
+  .collage { aspect-ratio: auto; }
+  .collage .c1, .collage .c2 { display: none; }
+  .collage .c3 { position: relative; width: 100%; }
+  .rp-cards, .flow, .proto-grid { grid-template-columns: 1fr; }
+  .pattern { grid-template-columns: 1fr; padding: 24px; }
+  .steps { grid-template-columns: 1fr; }
+  .rq-table td:first-child { width: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-left">
+    <a href="/" class="nav-logo" style="text-decoration:none;color:inherit">
+      <div class="nav-logo-mark">KC</div>
+      Kevin Marshall
+    </a>
+    <a href="/" class="nav-back">All Work</a>
+    <div class="breadcrumb"><span>AI-Assisted RoPA</span></div>
+  </div>
+  <div class="nav-right" style="display:flex;align-items:center;gap:24px;font-size:13px;color:var(--ink-3);">
+    <a href="/#work" style="color:inherit;text-decoration:none;">Work</a>
+    <a href="/#prototypes" style="color:inherit;text-decoration:none;">Prototypes</a>
+    <a href="/#about" style="color:inherit;text-decoration:none;">About</a>
+    <a href="/#contact" class="nav-cta" style="text-decoration:none;">Let’s build</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="cs-hero">
+  <h1 class="cs-title">Designing the trust layer for AI-assisted RoPA</h1>
+  <p class="cs-subtitle">An AI agent had shipped and nobody used it. Rather than make it smarter, we asked a different question: what would make a privacy professional comfortable letting AI draft a legal record, and then sign their name to it?</p>
+
+  <div class="meta-row cols-4">
+    <div class="meta-cell">
+      <div class="meta-key">Role</div>
+      <div class="meta-val">Senior Principal UX Designer, Privacy Management</div>
+    </div>
+    <div class="meta-cell">
+      <div class="meta-key">Timeline</div>
+      <div class="meta-val">Summer to Winter 2026 (prototype to early production)</div>
+    </div>
+    <div class="meta-cell">
+      <div class="meta-key">Team</div>
+      <div class="meta-val">UX, Product, Engineering, UX Research, Content Strategy</div>
+    </div>
+    <div class="meta-cell">
+      <div class="meta-key">Focus</div>
+      <div class="meta-val">Human-in-the-loop AI, confidence and evidence, chat + artifact UI</div>
+    </div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="cs-body has-wide">
+
+  <div class="cs-section wide">
+    <div class="collage" aria-label="Three stages of the design: early wireframe, prototype sign-off, current experience">
+      <div class="c c1 lb-trigger"><img src="/assets/images/ai-ropa/02-early-wireframe.webp" alt="Early wireframe: field cards with confidence chips" /><span class="lab">Wireframe</span></div>
+      <div class="c c2 lb-trigger"><img src="/assets/images/ai-ropa/07-signoff.webp" alt="Prototype: sign-off on a pre-filled record" /><span class="lab">Prototype</span></div>
+      <div class="c c3 lb-trigger"><img src="/assets/images/ai-ropa/09-latest-artifact.webp" alt="Current chat and artifact authoring experience" /><span class="lab now">Current</span></div>
+    </div>
+    <p class="fig-caption"><b>Where it landed:</b> a conversational authoring surface that builds an editable, evidence-backed Article 30 record, built on the company’s new design system and AI chat/artifact layer. Shown with two earlier stages.</p>
+  </div>
+
+  <!-- 01 PROBLEM -->
+  <div class="cs-section" id="problem">
+    <div class="section-eyebrow">01 · the problem</div>
+    <h2 class="section-h2">A capable agent that added a workflow, not value</h2>
+    <p class="lede">A Record of Processing Activities (RoPA) is the register GDPR’s Article 30 requires organizations to keep: what personal data they process, why, where it goes, and how long it’s kept. It’s high-frequency, unglamorous, and legally defensible work, and it goes stale quickly.</p>
+    <p class="section-body">The first generation of our Privacy Risk Agent tried to automate <em>risk assessment</em>: triage, template selection, analysis. Adoption was close to nonexistent. Its one differentiated capability, de-duplication, was weak, and its most valuable one, document scanning, was already available inside assessments without an agent. Customer feedback was consistent: it didn’t change how people documented their processing.</p>
+    <p class="section-body">The product pivoted. Stop automating risk assessment. Go deep on the job customers actually repeat: <strong>create, enrich, and keep RoPA records current from the source documents they already have.</strong></p>
+    <div class="rp-cards">
+      <div class="rp-card"><span class="k">before</span><h3>Assessment-first agent</h3><p>Triage, template choice and risk analysis, bolted onto an existing workflow people could already complete another way.</p></div>
+      <div class="rp-card"><span class="k">after</span><h3>Record-first assistant</h3><p>Turn briefs, contracts, DPAs and DPIAs into structured processing activities, then keep them current on a review cadence.</p></div>
+      <div class="rp-card"><span class="k">constraint</span><h3>AI drafts, a human approves</h3><p>Nothing is committed to the inventory without an explicit person-in-the-loop decision. That promise had to be felt in the interface.</p></div>
+    </div>
+  </div>
+
+  <!-- 02 INSIGHT -->
+  <div class="cs-section" id="insight">
+    <div class="section-eyebrow">02 · the insight</div>
+    <h2 class="section-h2">This is a trust problem, not a capability problem</h2>
+    <p class="section-body">Reading the new product requirements as a designer, a pattern jumped out. Nearly every item in the risk table, from hallucination to wrong relationship suggestions to audit gaps, mapped to a <strong>UX control</strong> rather than an engineering fix:</p>
+    <div class="rp-cards">
+      <div class="rp-card"><span class="k">risk → control</span><h3>Hallucination</h3><p>Show the evidence. Every value carries a verbatim quote from the source document.</p></div>
+      <div class="rp-card"><span class="k">risk → control</span><h3>Low extraction accuracy</h3><p>Show the confidence. Calibrate it to an action, not just a percentage.</p></div>
+      <div class="rp-card"><span class="k">risk → control</span><h3>Wrong suggestions &amp; audit gaps</h3><p>Show the change. Before/after review, explicit states, and a log of every decision.</p></div>
+    </div>
+    <p class="pull">“What do I do with a 62% confidence score?” is a design question, and answering it became the spine of the project.</p>
+    <p class="section-body">That reframing also gave UX a named job: the requirements explicitly assigned the human-in-the-loop assumption to UX to validate, with a hard gate before the next milestone’s go/no-go. We treated it as a deliverable, not a nice-to-have.</p>
+  </div>
+
+  <!-- 03 JOURNEY -->
+  <div class="cs-section" id="journey">
+    <div class="section-eyebrow">03 · the journey</div>
+    <h2 class="section-h2">From evidence to prototype to skill</h2>
+    <p class="section-body">I worked prototype-first: build something real enough to put in front of stakeholders and customers, learn, then harden the learning into reusable assets.</p>
+    <ol class="tl">
+      <li><time>Summer 2026</time><strong>Ground in the domain and the evidence</strong><span>Wrote a plain-language primer on data mapping and RoPA, then built an evidence register from satisfaction scores and comments, customer idea submissions and internal research to find where RoPA creation hurt most.</span></li>
+      <li><time>Aug 2026</time><strong>UX collaboration brief on the new direction</strong><span>Translated the product requirements into UX workstreams: confidence display, before/after review, duplicate decisions, approval routing, relationship suggestions, persona-specific views. Flagged the open questions design needed a voice in.</span></li>
+      <li><time>Late Aug to Sep 2026</time><strong>First concepts and an interactive prototype</strong><span>Sketched the field-by-field review wireframe, then built a working chat-plus-artifact prototype that reads real documents and fills a record with confidence and evidence. It was shown at the company’s annual customer event, where the feature was announced.</span></li>
+      <li><time>Oct 2026</time><strong>Extracted the logic into a reusable AI skill</strong><span>Lifted the prototype’s rules (extraction, confidence calibration, jurisdictions, posture checks) into a portable skill so the same behavior runs in a chat assistant and in the prototype.</span></li>
+      <li><time>Oct to Nov 2026</time><strong>Rebuilt on the new design system and AI chat/artifact layer</strong><span>Re-expressed the experience in the company’s new design system, connecting Claude directly to it so prototypes used real components. We were the second product team to build on this stack.</span></li>
+      <li><time>Nov 2026</time><strong>Scenarios and a validation plan</strong><span>Wrote testable scenarios (net-new controller record, processor record from a DPA, an update with a conflicting retention period) and a study design for confidence scores and review patterns.</span></li>
+      <li><time>Dec 2026</time><strong>Preparing for private preview</strong><span>Refining the second-milestone interactions, command-center concepts and the UX test plan ahead of the first customer cohort.</span></li>
+    </ol>
+  </div>
+
+  <!-- 04 EVOLUTION -->
+  <div class="cs-section wide" id="evolution">
+    <div class="section-eyebrow">04 · design evolution</div>
+    <h2 class="section-h2">How the screens changed, and why</h2>
+    <p class="section-body" style="max-width:720px">Two threads evolved in parallel: how a person <em>starts</em> (the chat prompt) and how they <em>review</em> what the AI built (the artifact).</p>
+
+    <div class="track">
+      <h3>Thread 1 · Starting the conversation</h3>
+      <p class="sub">From an open chat box to a guided composer.</p>
+      <div class="steps">
+        <figure class="step"><span class="tag cut">too open</span>
+          <div class="shot lb-trigger"><img src="/assets/images/ai-ropa/03-open-chat.webp" alt="Full-screen open chat concept" /></div>
+          <figcaption><b>Open chat.</b> A single full-screen conversation. Deemed too open: users didn’t know what the agent could do or what to give it.</figcaption></figure>
+        <figure class="step"><span class="tag iter">iteration</span>
+          <div class="shot lb-trigger"><img src="/assets/images/ai-ropa/01-first-chat.webp" alt="Second attempt at the initial prompt with more direction" /></div>
+          <figcaption><b>More direction.</b> Pre-populated prompts, file upload and a separate step to submit, so the user chooses before processing starts.</figcaption></figure>
+        <figure class="step"><span class="tag iter">iteration</span>
+          <div class="shot lb-trigger"><img src="/assets/images/ai-ropa/04-ai-authoring.webp" alt="Prototype authoring start screen with sample documents" /></div>
+          <figcaption><b>Sample documents.</b> “What are you working on?” plus demo briefs, contracts and intake forms made the value obvious in one click.</figcaption></figure>
+        <figure class="step"><span class="tag now">current</span>
+          <div class="shot lb-trigger"><img src="/assets/images/ai-ropa/06-latest-chat.webp" alt="Latest chat interface built from design system components" /></div>
+          <figcaption><b>Design-system composer.</b> Rebuilt from the new design system’s AI components with a clear hint of what to describe or attach.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="track">
+      <h3>Thread 2 · Reviewing what the AI built</h3>
+      <p class="sub">From a static review wireframe to a live, editable artifact beside the chat.</p>
+      <div class="steps">
+        <figure class="step"><span class="tag iter">wireframe</span>
+          <div class="shot lb-trigger"><img src="/assets/images/ai-ropa/02-early-wireframe.webp" alt="Early wireframe of field-by-field review cards with confidence chips and source evidence" /></div>
+          <figcaption><b>Field cards.</b> Each field has a confidence chip, Accept / Edit / Reject, and a source-evidence panel. The seed of every later design.</figcaption></figure>
+        <figure class="step"><span class="tag iter">iteration</span>
+          <div class="shot lb-trigger"><img src="/assets/images/ai-ropa/07-signoff.webp" alt="Pre-filled artifact the user signs off section by section" /></div>
+          <figcaption><b>Sign-off on a pre-filled record.</b> The AI scans the prompt and pre-fills sections; the user accepts, edits or deletes each one.</figcaption></figure>
+        <figure class="step"><span class="tag iter">iteration</span>
+          <div class="shot lb-trigger"><img src="/assets/images/ai-ropa/08-early-split.webp" alt="Split screen with AI chat on the left and interactive artifact on the right" /></div>
+          <figcaption><b>Chat + artifact.</b> Chat on the left, interactive record on the right, so people can talk <em>or</em> click. Built before the design system’s chat elements had settled.</figcaption></figure>
+        <figure class="step"><span class="tag now">current</span>
+          <div class="shot lb-trigger"><img src="/assets/images/ai-ropa/09-latest-artifact.webp" alt="Latest artifact creation experience with design system components" /></div>
+          <figcaption><b>Production-grade components.</b> The same model, rebuilt on the new design system and AI chat/artifact layer.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="full-img-card lb-trigger" style="position:relative; max-width:880px; margin-top:56px;">
+      <img src="/assets/images/ai-ropa/05-corie-authoring.webp" alt="Authoring prototype embedded in the AI platform shell" style="max-height:none;" />
+      <span class="lb-icon"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="14" y2="14"/><line x1="8.5" y1="6.5" x2="4.5" y2="6.5"/><line x1="6.5" y1="4.5" x2="6.5" y2="8.5"/></svg></span>
+      <div class="full-img-caption"><b>Bridging two worlds.</b> A second prototype placed the experience inside the newer AI platform shell, so stakeholders could judge the hand-off between the classic product and the new one. The design file also holds approval-flow wireframes, maintenance and certification flows, posture rules, a command center and processing-activity detail pages.</div>
+    </div>
+  </div>
+
+  <!-- 05 PATTERNS -->
+  <div class="cs-section wide" id="patterns">
+    <div class="section-eyebrow">05 · design decisions</div>
+    <h2 class="section-h2">The pattern that carries the trust</h2>
+    <p class="section-body" style="max-width:720px">Across every iteration the reviewing pattern stayed stable. It’s small, but each piece answers a specific doubt a cautious privacy professional would have.</p>
+    <div class="pattern">
+      <div>
+        <div class="rc"><div class="hd"><b>Purpose of processing</b><span class="chip c-high">High confidence</span></div><p class="v">Vendor provides cloud-based contract management for the legal team.</p><div class="btns"><span>Accept</span><span>Edit</span><span>Reject</span></div></div>
+        <div class="rc"><div class="hd"><b>Data subjects</b><span class="chip c-med">Medium confidence</span></div><p class="v">Employees and contractors of the customer whose contract data is uploaded.</p><div class="btns"><span>Accept</span><span>Edit</span><span>Reject</span></div></div>
+        <div class="rc"><div class="hd"><b>Retention period</b><span class="chip c-edit">Edited</span></div><p class="v">5 years from contract end (AI suggested 3; changed per legal hold policy).</p></div>
+        <div class="rc"><div class="hd"><b>Legal basis</b><span class="chip c-unres">Unresolved</span></div><p class="v">No basis could be matched from the source. Select one to continue.</p></div>
+        <div class="legend"><span class="chip c-acc">Accepted</span><span class="chip c-rej">Rejected</span><span class="note">Illustrative recreation of the pattern</span></div>
+      </div>
+      <div>
+        <h3>Five decisions</h3>
+        <p><b>1. Confidence tied to action.</b> High confidence auto-populates and recommends review. Medium and low are suggestion-only, and committing requires a decision.</p>
+        <p><b>2. Evidence beside every value.</b> A highlighted extract from the source document, so people verify rather than trust.</p>
+        <p><b>3. Four explicit states.</b> Accepted, edited, rejected, unresolved, distinguishable at a glance in lists and detail views.</p>
+        <p><b>4. Conflicts are surfaced, never resolved silently.</b> If a DPIA says five years and the record says three, the agent asks the user to choose.</p>
+        <p><b>5. Missing means missing.</b> The AI never invents a value. A gap becomes a follow-up question.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 PROTOTYPES -->
+  <div class="cs-section" id="prototypes">
+    <div class="section-eyebrow">06 · prototypes</div>
+    <h2 class="section-h2">Built to be tried, not described</h2>
+    <p class="section-body">Instead of static mockups, I built working prototypes that pull from the real design systems and can be put in front of customers.</p>
+    <p class="section-body">Two prototypes, one in the classic product’s framework and one in the new platform’s, hand records to each other through exported JSON, so the transition between the old and new experience could be tested end to end. A dynamic style guide shows the classic theme and the new theme side by side.</p>
+    <div class="proto-grid">
+      <a class="proto-link" href="https://ai-ropa-datamapping-sigma.vercel.app/processing-activities" target="_blank" rel="noopener"><span><strong>Create from Data Mapping</strong><span>New RoPA creation starting from a processing activity in the classic product.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <a class="proto-link" href="https://ai-ropa-corie-onecore.vercel.app/ai-assisted-ropa" target="_blank" rel="noopener"><span><strong>Hand-off to the AI platform</strong><span>The chat + artifact authoring experience on the new design system.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <a class="proto-link" href="https://ai-ropa-datamapping-sigma.vercel.app/style-guide" target="_blank" rel="noopener"><span><strong>Dynamic style guide</strong><span>Classic theme and the new theme applied on the same components.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <a class="proto-link" href="https://ai-ropa-datamapping-sigma.vercel.app/command-center/privacy-officer" target="_blank" rel="noopener"><span><strong>Persona command center</strong><span>Switch between three personas; KPI cards pre-fill a prompt to explore the stat.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <a class="proto-link" href="https://ai-dsar-onecore.vercel.app/setup" target="_blank" rel="noopener"><span><strong>Next evolution: AI-assisted DSAR setup</strong><span>What we learned, applied to a sibling workflow.</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    </div>
+    <p class="note-sm">Prototypes use synthetic data only.</p>
+  </div>
+
+  <!-- 07 SKILL -->
+  <div class="cs-section" id="skill">
+    <div class="section-eyebrow">07 · the AI skill</div>
+    <h2 class="section-h2">Turning a prototype into a reusable skill</h2>
+    <p class="section-body">The prototype’s behavior was good, but locked inside the prototype. I extracted it into an authoring skill, a set of instructions, reference files and a deterministic checker that any AI assistant can follow.</p>
+    <p class="section-body">It helps a business user create a complete Article 30 record through plain conversation (no forms, no jargon) where every value is evidence-backed and confidence-scored, and a human reviews the draft before it’s final.</p>
+    <div class="flow">
+      <div><b>Gather</b>Plain-English description or an attached document. One or two friendly questions at a time.</div>
+      <div><b>Place it</b>Controller, joint controller or processor? Which entity? Which laws apply (EU, UK, Swiss, Brazil)?</div>
+      <div><b>Extract</b>Each value gets a confidence score, a verbatim quote and a reason. Missing stays missing.</div>
+      <div><b>Check</b>A script, not the model, scores completeness, validity, duplicates, risk posture and review cadence.</div>
+      <div><b>Close gaps</b>Missing fields first, then low confidence, warnings, contacts, regime specifics.</div>
+      <div><b>Propose</b>Show the record once, labelled a draft for human review. Export to Word, Excel or Markdown.</div>
+    </div>
+    <ul class="cs-list">
+      <li><strong>Never fabricate a value.</strong> Unknown is a gap, not a guess.</li>
+      <li><strong>Leave scoring to the script.</strong> Deterministic rules keep results identical to the prototype’s.</li>
+      <li><strong>Processors don’t get their own legal basis, purpose or retention.</strong> Those are the controller’s decisions.</li>
+      <li><strong>Where several laws apply, meet all of them</strong> and say which law needs which item.</li>
+      <li><strong>Small-organization exemptions are the privacy team’s call.</strong> Mention them, but always draft the record.</li>
+      <li><strong>Flag special-category data prominently.</strong></li>
+    </ul>
+    <p class="note-sm">The same rules run in the prototype’s chat and in a coding assistant, so behavior stays consistent wherever the experience lives.</p>
+  </div>
+
+  <!-- 08 VALIDATION -->
+  <div class="cs-section" id="validation">
+    <div class="section-eyebrow">08 · validation</div>
+    <h2 class="section-h2">Testing whether people will actually sign off</h2>
+    <span class="status">Study in preparation · results to be added</span>
+    <p class="section-body">The riskiest assumption sits with the audit-defensibility stakeholder: the DPO or privacy counsel. If they won’t trust an AI-proposed change enough to approve it, the product doesn’t work.</p>
+    <p class="section-body">I wrote an unmoderated study plan (15 to 20 participants, think-aloud audio optional) comparing three ways of showing confidence and three review patterns, using synthetic scenarios, including one where a DPIA’s retention period conflicts with the record.</p>
+    <table class="rq-table">
+      <tr><th>research question</th><th>what we look for</th></tr>
+      <tr><td>Do users understand what a score means?</td><td>They can explain what it implies and what to do about it.</td></tr>
+      <tr><td>Do scores change behavior appropriately?</td><td>More checking on low-confidence fields; no unreviewed acceptance of them.</td></tr>
+      <tr><td>Do users catch errors, even confident ones?</td><td>Planted errors detected; high-confidence mistakes aren’t silently accepted.</td></tr>
+      <tr><td>Which review pattern supports confident approval?</td><td>Diff view vs. inline highlight vs. side-by-side: task success, time, confidence.</td></tr>
+      <tr><td>Can users tell the four states apart?</td><td>Accepted, edited, rejected and unresolved identified correctly afterward.</td></tr>
+    </table>
+    <p class="note-sm">Design detail: each draft contains planted errors (a correct low-confidence field to test over-checking, and a wrong high-confidence field to test calibration) so we measure calibration, not just preference.</p>
+  </div>
+
+  <!-- 09 OUTCOME -->
+  <div class="cs-section" id="outcome">
+    <div class="section-eyebrow">09 · outcome</div>
+    <h2 class="section-h2">What it changed</h2>
+    <div class="insight-row">
+      <div class="insight-card"><div class="insight-num" style="font-size:20px;line-height:1.15;">Prototype → early production</div><div class="insight-label">The first of three planned phases moved from concept into early production.</div></div>
+      <div class="insight-card"><div class="insight-num" style="font-size:20px;line-height:1.15;">Second team on the new stack</div><div class="insight-label">Among the first product teams to ship on the new design system and AI chat/artifact layer.</div></div>
+      <div class="insight-card"><div class="insight-num" style="font-size:20px;line-height:1.15;">A reusable skill</div><div class="insight-label">The prototype’s rules now live as a portable skill, not buried in code.</div></div>
+    </div>
+    <p class="section-body">Interactive prototypes shortened the feedback loop: stakeholders and customers reacted to something real before engineering time was committed. It also generated strong customer interest ahead of a private preview planned for the Winter release.</p>
+
+    <div class="reflection">
+      <div class="reflection-label">what I’d carry forward</div>
+      <ul class="cs-list" style="margin:0;">
+        <li><strong>Design the trust controls first.</strong> With AI features, confidence, evidence and approval are the product.</li>
+        <li><strong>Connect prototypes to the real design system.</strong> Prototyping against actual components made the jump to production far smaller.</li>
+        <li><strong>Harden what you learn into assets.</strong> The skill and the scenarios outlive any single prototype.</li>
+        <li><strong>Give users a starting point.</strong> Open-ended chat lost to guided prompts, samples and a clear first step.</li>
+      </ul>
+    </div>
+    <p class="note-sm">Next: run the validation study, finalize confidence thresholds, and extend the pattern to recertification flows for business owners.</p>
+    <p class="note-sm" style="margin-top:10px;">Details generalized for publication. Prototype data is synthetic; no customer data appears in this case study.</p>
+  </div>
+
+</div>
+
+<!-- PAGINATION -->
+<div class="cs-pagination">
+  <a href="/work/tessera-case-study" class="page-link">
+    <div class="page-direction">← Previous</div>
+    <div class="page-title">Tessera: AI-Assisted Vendor Risk</div>
+    <div class="page-co">Design Exercise · 2026</div>
+  </a>
+  <a href="/work/rules-builder-case-study" class="page-link next">
+    <div class="page-direction">Next →</div>
+    <div class="page-title">One Rule Builder Instead of Five</div>
+    <div class="page-co">OneTrust · 2026</div>
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-left">© 2026 KC Marshall · Fishers, IN</div>
+  <div class="footer-right">
+    <a href="#">LinkedIn</a>
+    <a href="#">Resume</a>
+    <a href="#">Back to Top ↑</a>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lb-overlay" id="lb-overlay" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lb-close" id="lb-close" aria-label="Close">×</button>
+  <img id="lb-img" src="" alt="" />
+</div>
+<script>
+(function(){
+  const overlay=document.getElementById('lb-overlay'),lbImg=document.getElementById('lb-img'),lbClose=document.getElementById('lb-close');
+  function open(src,alt){lbImg.src=src;lbImg.alt=alt||'';overlay.classList.add('lb-open');document.body.style.overflow='hidden';}
+  function close(){overlay.classList.remove('lb-open');document.body.style.overflow='';lbImg.src='';}
+  document.querySelectorAll('.lb-trigger').forEach(function(el){var img=el.querySelector('img');if(!img)return;el.addEventListener('click',function(){open(img.src,img.alt);});});
+  lbClose.addEventListener('click',close);
+  overlay.addEventListener('click',function(e){if(e.target===overlay)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
+</body>
+</html>
