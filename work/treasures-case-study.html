@@ -22,6 +22,12 @@
 .cs-hero { padding-bottom: 56px; }
 .cs-subtitle { margin-bottom: 24px; }
 .cs-credit { font-size: 14px; color: rgba(255,255,255,0.65); max-width: 640px; }
+/* Wireframe sheets */
+.tw-wf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 24px 0 8px; }
+.tw-wf .lb-trigger { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-sm, 6px); overflow: hidden; cursor: zoom-in; }
+.tw-wf img { display: block; width: 100%; height: auto; }
+.tw-wf-caption { margin-bottom: 24px; }
+@media (max-width: 768px) { .tw-wf { grid-template-columns: 1fr 1fr; } }
 </style>
 <link rel="stylesheet" href="/assets/theme.css?v=2" />
 </head>
@@ -116,6 +122,18 @@
       </div>
     </div>
 
+    <div class="tw-wf">
+      <div class="lb-trigger"><img src="/assets/images/treasures/wireframes-01.webp" alt="Paint a Warrior wireframe sheet 1 of 8" loading="lazy" /></div>
+      <div class="lb-trigger"><img src="/assets/images/treasures/wireframes-02.webp" alt="Paint a Warrior wireframe sheet 2 of 8" loading="lazy" /></div>
+      <div class="lb-trigger"><img src="/assets/images/treasures/wireframes-03.webp" alt="Paint a Warrior wireframe sheet 3 of 8" loading="lazy" /></div>
+      <div class="lb-trigger"><img src="/assets/images/treasures/wireframes-04.webp" alt="Paint a Warrior wireframe sheet 4 of 8" loading="lazy" /></div>
+      <div class="lb-trigger"><img src="/assets/images/treasures/wireframes-05.webp" alt="Paint a Warrior wireframe sheet 5 of 8" loading="lazy" /></div>
+      <div class="lb-trigger"><img src="/assets/images/treasures/wireframes-06.webp" alt="Paint a Warrior wireframe sheet 6 of 8" loading="lazy" /></div>
+      <div class="lb-trigger"><img src="/assets/images/treasures/wireframes-07.webp" alt="Paint a Warrior wireframe sheet 7 of 8" loading="lazy" /></div>
+      <div class="lb-trigger"><img src="/assets/images/treasures/wireframes-08.webp" alt="Paint a Warrior wireframe sheet 8 of 8" loading="lazy" /></div>
+    </div>
+    <div class="full-img-caption tw-wf-caption">The full wireframe set, one sheet per pair of screens, with notes on what each step had to teach. Click a sheet to read it.</div>
+
     <div class="tool-chips">
       <span class="tool-chip">RFID</span>
       <span class="tool-chip">Balsamiq</span>
@@ -136,6 +154,12 @@
       <img src="/assets/images/page_turn0338.png" alt="Sample frame from the animated notebook intro sequence" />
       <span class="lb-icon"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="14" y2="14"/><line x1="8.5" y1="6.5" x2="4.5" y2="6.5"/><line x1="6.5" y1="4.5" x2="6.5" y2="8.5"/></svg></span>
       <div class="full-img-caption">A frame from the notebook animation.</div>
+    </div>
+
+    <div class="full-img-card lb-trigger" style="position:relative;">
+      <img src="/assets/images/treasures/notebook-spread.webp" alt="Notebook spread comparing the dull red of a surviving fragment with the bright red of the original paint" loading="lazy" />
+      <span class="lb-icon"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="14" y2="14"/><line x1="8.5" y1="6.5" x2="4.5" y2="6.5"/><line x1="6.5" y1="4.5" x2="6.5" y2="8.5"/></svg></span>
+      <div class="full-img-caption">Another spread: the dull red left on a fragment next to the bright red it started as.</div>
     </div>
 
     <div class="artifact-grid cols-3">
@@ -160,6 +184,12 @@
         </div>
         <div class="artifact-caption">Enclosure for the screen and RFID reader.</div>
       </div>
+    </div>
+
+    <div class="full-img-card lb-trigger" style="position:relative;">
+      <img src="/assets/images/treasures/scanning-screen.webp" alt="Final kiosk screen scanning a shard, framed by cork-board notes and warrior figures" loading="lazy" />
+      <span class="lb-icon"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="14" y2="14"/><line x1="8.5" y1="6.5" x2="4.5" y2="6.5"/><line x1="6.5" y1="4.5" x2="6.5" y2="8.5"/></svg></span>
+      <div class="full-img-caption">The final screen while the reader identifies a shard.</div>
     </div>
 
     <div class="video-wrap">
