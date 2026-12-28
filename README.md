@@ -30,7 +30,7 @@ kcmarshall-portfolio/
     │       ├── pendo-analysis.jpg
     │       └── ...
     └── resume/
-        └── Kevin-Marshall-2026-Resume.pdf
+        └── Kevin-Marshall-Resume-Dec9.pdf
 ```
 
 ---
