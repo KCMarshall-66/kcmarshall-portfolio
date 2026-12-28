@@ -1,6 +1,11 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/assets/resume/Kevin-Marshall-2026-Resume.pdf", "destination": "/assets/resume/Kevin-Marshall-Resume-Dec9.pdf", "permanent": false },
+    { "source": "/assets/resume/Kevin-Marshall-Resume-June26.pdf", "destination": "/assets/resume/Kevin-Marshall-Resume-Dec9.pdf", "permanent": false },
+    { "source": "/assets/resume/Kevin-Marshall-Resume-Oct30.pdf", "destination": "/assets/resume/Kevin-Marshall-Resume-Dec9.pdf", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/work/:path*", "destination": "/work/:path*.html" }
   ],
@@ -17,6 +22,12 @@
       "source": "/assets/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/assets/resume/(Kevin-Marshall-2026-Resume|Kevin-Marshall-Resume-June26|Kevin-Marshall-Resume-Oct30).pdf",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
       ]
     }
   ]
